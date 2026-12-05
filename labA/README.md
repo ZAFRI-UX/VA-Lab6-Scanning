@@ -1,4 +1,4 @@
-# Lab 6: Scanning — Lab A: Nmap Scanning Report
+# Lab 6: Scanning - Lab A: Nmap Scanning Report
 
 | | |
 |---|---|
@@ -8,7 +8,7 @@
 
 ## 1. Objective
 
-This lab is practice using Nmap to find open ports, identify running services and their versions, compare scan types, and read the results — on both a local test server and an authorised external target (`scanme.nmap.org`).
+This lab is practice using Nmap to find open ports, identify running services and their versions, compare scan types, and read the results - on both a local test server and an authorised external target (`scanme.nmap.org`).
 
 ## 2. Environment Setup
 
@@ -46,7 +46,7 @@ nmap -sV -p 8000 localhost
 ![Figure 3: Detected service/version banner](evidence/fig03-nmap-sV-version-detection.png)
 *Figure 3: Detected service/version banner*
 
-**Findings:** With `-sV`, nmap goes further than just "open" — it identifies the exact service and version: "SimpleHTTPServer 0.6 (Python 3.14.8)". That's what `-sV` adds — it fingerprints the actual software running behind the port, which is what lets an attacker (or a defender) map a service to known CVEs.
+**Findings:** With `-sV`, nmap goes further than just "open" - it identifies the exact service and version: "SimpleHTTPServer 0.6 (Python 3.14.8)". That's what `-sV` adds - it fingerprints the actual software running behind the port, which is what lets an attacker (or a defender) map a service to known CVEs.
 
 ### Step 3: Verbose scan (-v)
 
@@ -57,7 +57,7 @@ nmap -v -p 8000 localhost
 ![Figure 4: Extra verbose progress output](evidence/fig04-nmap-verbose-scan.png)
 *Figure 4: Extra verbose progress output*
 
-**Findings:** The verbose (`-v`) scan shows the same open-port result as Step 1, but also shows the scan's internal process — DNS resolution, the SYN Stealth Scan starting, and timing/packet stats (1 packet sent, 2 received, 88 bytes). Useful for troubleshooting a scan, but it doesn't change the actual result.
+**Findings:** The verbose (`-v`) scan shows the same open-port result as Step 1, but also shows the scan's internal process - DNS resolution, the SYN Stealth Scan starting, and timing/packet stats (1 packet sent, 2 received, 88 bytes). Useful for troubleshooting a scan, but it doesn't change the actual result.
 
 ### Step 4: TCP Connect scan (-sT)
 
@@ -68,7 +68,7 @@ nmap -sT -p 8000 localhost
 ![Figure 5: Full TCP connect scan result](evidence/fig05-nmap-sT-connect-scan.png)
 *Figure 5: Full TCP connect scan result*
 
-**Findings:** The TCP Connect (`-sT`) scan reaches the same conclusion as the default (`-sS`) scan — port 8000/tcp open, http-alt — but it completes the full TCP handshake instead of a half-open SYN probe. On a local target the speed difference was tiny (0.02s), but on a real network a full-connect scan is slower and easier for the target to log, since it finishes the connection rather than dropping it mid-handshake.
+**Findings:** The TCP Connect (`-sT`) scan reaches the same conclusion as the default (`-sS`) scan - port 8000/tcp open, http-alt - but it completes the full TCP handshake instead of a half-open SYN probe. On a local target the speed difference was tiny (0.02s), but on a real network a full-connect scan is slower and easier for the target to log, since it finishes the connection rather than dropping it mid-handshake.
 
 ## 4. Scanning an External Target (scanme.nmap.org)
 
@@ -105,12 +105,12 @@ sudo nmap -O -T4 --max-retries 1 --host-timeout 1m scanme.nmap.org
 ![Figure 8: OS detection attempt/output](evidence/fig08-nmap-O-osdetection-scanme.png)
 *Figure 8: OS detection attempt/output, alongside an earlier ping test showing 50% packet loss and a duplicate reply*
 
-**Findings:** OS fingerprinting didn't produce a confident match. Nmap reported "No exact OS matches for host" and only gave a low-confidence guess (Device type: VoIP adapter; Running (JUST GUESSING): AT&T embedded, 85%), flagging that conditions weren't ideal. This lines up with an earlier connectivity test (`ping -c 4 scanme.nmap.org`) that showed 50% packet loss and a duplicate reply — a sign of an unstable network path. Unstable or filtered paths distort the TTL and timing signatures nmap relies on for OS fingerprinting, which is realistic when scanning across the open internet instead of a controlled LAN.
+**Findings:** OS fingerprinting didn't produce a confident match. Nmap reported "No exact OS matches for host" and only gave a low-confidence guess (Device type: VoIP adapter; Running (JUST GUESSING): AT&T embedded, 85%), flagging that conditions weren't ideal. This lines up with an earlier connectivity test (`ping -c 4 scanme.nmap.org`) that showed 50% packet loss and a duplicate reply - a sign of an unstable network path. Unstable or filtered paths distort the TTL and timing signatures nmap relies on for OS fingerprinting, which is realistic when scanning across the open internet instead of a controlled LAN.
 
 ## 5. Summary of Observations
 
-Across the local-server tests, the default/-sT scans confirmed which ports were reachable. `-sV` added detail about the exact service and version running (SimpleHTTPServer 0.6 on Python 3.14.8), while `-v` showed the scan's internal steps without changing the result. Against `scanme.nmap.org`, expanding from the top 100 ports to the full 1-1000 range found no extra open ports, meaning its exposed services (SSH and HTTP) are already in nmap's common-ports list. OS fingerprinting (`-O`) was inconclusive on this target, only giving a low-confidence guess because of network instability or filtering along the path, not a reliable ID. Overall, the lab showed that how reliable a scan is, and how much detail it returns, depends a lot on network conditions and target filtering — not just which nmap flags you use.
+Across the local-server tests, the default/-sT scans confirmed which ports were reachable. `-sV` added detail about the exact service and version running (SimpleHTTPServer 0.6 on Python 3.14.8), while `-v` showed the scan's internal steps without changing the result. Against `scanme.nmap.org`, expanding from the top 100 ports to the full 1-1000 range found no extra open ports, meaning its exposed services (SSH and HTTP) are already in nmap's common-ports list. OS fingerprinting (`-O`) was inconclusive on this target, only giving a low-confidence guess because of network instability or filtering along the path, not a reliable ID. Overall, the lab showed that how reliable a scan is, and how much detail it returns, depends a lot on network conditions and target filtering - not just which nmap flags you use.
 
 ## 6. Tools Used
 
-Nmap (network scanner) — Kali Linux — Python3 `http.server` (local test target) — `scanme.nmap.org` (authorized external target)
+Nmap (network scanner) - Kali Linux - Python3 `http.server` (local test target) - `scanme.nmap.org` (authorized external target)

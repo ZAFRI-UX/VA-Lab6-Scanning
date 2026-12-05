@@ -1,6 +1,6 @@
 # Lab 6: Scanning
 
-**Individual Lab Report | Chapter 3, Week 5–6: Reconnaissance, Footprinting & Scanning**
+**Individual Lab Report | Chapter 3, Week 5-6: Reconnaissance, Footprinting & Scanning**
 
 | | |
 |---|---|
@@ -10,8 +10,8 @@
 
 This lab has three parts, each in its own folder:
 
-- **[Lab A — Nmap Scanning Report](labA/README.md):** scanning a local test server and an authorised external target (`scanme.nmap.org`) with Nmap, comparing scan types (`-sT`, `-sV`, `-v`, `-O`) and port ranges.
-- **[Lab B — Metasploit Port Scanning Report](labB/README.md):** repeating the `scanme.nmap.org` scan with Metasploit's `auxiliary/scanner/portscan/syn` module and comparing results against Lab A's Nmap findings.
-- **[Lab C — Nessus Scan & Packet Capture Review](labC/README.md):** reviewing a supplied Nessus scan result (`Network_Scan.nessus`) of a Metasploitable2 host, and analysing two packet captures in Wireshark (a clean ICMP baseline, and a capture containing a plaintext chat session plus a full cleartext FTP transfer).
+- **[Lab A - Nmap Scanning Report](labA/README.md):** scanning a local test server and an authorised external target (`scanme.nmap.org`) with Nmap, comparing scan types (`-sT`, `-sV`, `-v`, `-O`) and port ranges.
+- **[Lab B - Metasploit Port Scanning Report](labB/README.md):** repeating the `scanme.nmap.org` scan with Metasploit's `auxiliary/scanner/portscan/syn` module and comparing results against Lab A's Nmap findings.
+- **[Lab C - Nessus Scan & Packet Capture Review](labC/README.md):** reviewing a supplied Nessus scan result (`Network_Scan.nessus`) of a Metasploitable2 host, and analysing two packet captures in Wireshark (a clean ICMP baseline, and a capture containing a plaintext chat session plus a full cleartext FTP transfer).
 
-Each part includes the commands run, the evidence (screenshots embedded in that part's own `evidence/` folder), and an explanation of what the results actually mean — not just raw output.
+Each part includes the commands run, the evidence (screenshots embedded in that part's own `evidence/` folder), and an explanation of what the results actually mean - not just raw output.
